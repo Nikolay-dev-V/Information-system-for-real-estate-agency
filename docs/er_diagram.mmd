@@ -1,0 +1,112 @@
+erDiagram
+    USERS ||--o{ PROPERTIES : manages
+    USERS ||--o{ FAVORITES : saves
+    PROPERTIES ||--o{ FAVORITES : is_saved_in
+    USERS ||--o{ CLIENTS : serves
+    USERS ||--o{ VIEWINGS : conducts
+    USERS ||--o{ DEALS : closes
+    USERS ||--o{ EXPENSES : records
+    USERS ||--o{ DOCUMENTS : uploads
+    USERS ||--o{ AUDIT_LOG : creates
+    PROPERTIES ||--o{ PROPERTY_PHOTOS : has
+    CLIENTS ||--o{ REQUIREMENTS : requests
+    CLIENTS ||--o{ INTERESTS : declares
+    PROPERTIES ||--o{ INTERESTS : appears_in
+    USERS ||--o{ INTERESTS : registers
+    PROPERTIES ||--o{ VIEWINGS : inspected_in
+    CLIENTS ||--o{ VIEWINGS : attends
+    PROPERTIES ||--o{ DEALS : closes_by
+    CLIENTS ||--o{ DEALS : signs
+    PROPERTIES o|--o{ DOCUMENTS : attaches
+    DEALS o|--o{ DOCUMENTS : attaches
+    USERS {
+        int id PK
+        string name
+        string email UK
+        string password_hash
+        enum role
+        boolean active
+    }
+    PROPERTIES {
+        int id PK
+        int broker_id FK
+        string ref_code UK
+        enum deal_type
+        enum type
+        string city
+        string neighborhood
+        decimal area
+        decimal price
+        enum status
+    }
+    CLIENTS {
+        int id PK
+        int broker_id FK
+        string name
+        string phone
+        enum type
+    }
+    REQUIREMENTS {
+        int id PK
+        int client_id FK
+        enum deal_type
+        enum type
+        string city
+        decimal max_price
+        decimal min_area
+    }
+    INTERESTS {
+        int id PK
+        int client_id FK
+        int property_id FK
+        int broker_id FK
+        enum status
+    }
+    VIEWINGS {
+        int id PK
+        int property_id FK
+        int client_id FK
+        int broker_id FK
+        datetime starts_at
+        int duration_min
+        enum status
+    }
+    DEALS {
+        int id PK
+        int property_id FK
+        int client_id FK
+        int broker_id FK
+        enum type
+        decimal amount
+        decimal commission_amount
+        date deal_date
+        enum status
+    }
+    PROPERTY_PHOTOS {
+        int id PK
+        int property_id FK
+        string stored_filename
+    }
+    DOCUMENTS {
+        int id PK
+        int property_id FK
+        int deal_id FK
+        int creator_id FK
+    }
+    EXPENSES {
+        int id PK
+        int creator_id FK
+        decimal amount
+        date expense_date
+    }
+    AUDIT_LOG {
+        bigint id PK
+        int user_id FK
+        string action
+    }
+    FAVORITES {
+        int id PK
+        int user_id FK
+        int property_id FK
+        datetime saved_at
+    }

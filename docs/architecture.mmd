@@ -1,0 +1,16 @@
+flowchart TD
+  V[Посетител] --> B[Уеб браузър]
+  C[Клиент] --> B
+  R[Брокер] --> B
+  A[Администратор] --> B
+  B --> S[Apache + PHP 8.2+]
+  S --> FC[public/index.php – маршрутизатор]
+  FC --> P[app/Public.php – каталог, профили и любими]
+  FC --> I[app/Pages.php – служебен панел]
+  FC --> X[app/Actions.php – CRUD операции]
+  X --> G[app/Rules.php – бизнес правила]
+  X --> K[app/Core.php – сесии, роли, PDO, CSRF]
+  P --> K
+  I --> K
+  K --> D[(MySQL estate_manager)]
+  X --> U[(Защитено файлово хранилище)]

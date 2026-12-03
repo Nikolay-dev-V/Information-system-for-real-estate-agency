@@ -1,0 +1,68 @@
+classDiagram
+  direction LR
+  class User {
+    +int id
+    +string name
+    +string email
+    +string role
+    +bool active
+  }
+  class Favorite {
+    +int user_id
+    +int property_id
+    +datetime saved_at
+  }
+  class Property {
+    +int id
+    +string ref_code
+    +string type
+    +decimal area
+    +decimal price
+    +string status
+    +int broker_id
+  }
+  class Client {
+    +int id
+    +string name
+    +string type
+    +string phone
+    +int broker_id
+  }
+  class Requirement {
+    +int client_id
+    +string city
+    +decimal max_price
+    +decimal min_area
+  }
+  class Viewing {
+    +int broker_id
+    +datetime starts_at
+    +int duration_min
+    +string status
+  }
+  class Deal {
+    +decimal amount
+    +decimal commission_percent
+    +decimal commission_amount
+    +string status
+  }
+  class Rules {
+    +commission(amount,percent) float
+    +intervalsOverlap(a,b) bool
+    +completedStatus(type) string
+    +canChangeProperty(user,property) bool
+  }
+  User "1" --> "0..*" Property : manages
+  User "1" --> "0..*" Favorite : saves
+  Property "1" --> "0..*" Favorite : saved_by
+  User "1" --> "0..*" Client : serves
+  User "1" --> "0..*" Viewing : conducts
+  User "1" --> "0..*" Deal : closes
+  Client "1" --> "0..*" Requirement : has
+  Client "1" --> "0..*" Viewing : attends
+  Client "1" --> "0..*" Deal : participates
+  Property "1" --> "0..*" Viewing : receives
+  Property "1" --> "0..*" Deal : involved_in
+  Rules ..> Deal : calculates
+  Rules ..> Viewing : validates
+  Rules ..> Property : governs
